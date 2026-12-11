@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة Alkyl Halides التفاعلي (50 سؤال)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .chem-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    sub, sup {
+      font-size: 0.75em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.25em; }
+    
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-feedback {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Top Navigation & Live Scoreboard -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+              RX
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+                بنك أسئلة <span class="chem-text text-indigo-600">Alkyl Halides</span> الشامل
+              </h1>
+              <p class="text-xs text-slate-500">تصحيح فوري وشرح مفصل لكل اختيار بدون أي تأخير</p>
+            </div>
+          </div>
+          
+          <!-- Mobile Reset Button -->
+          <button onclick="resetAll()" class="md:hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition">
+            إعادة البدء ↺
+          </button>
+        </div>
+
+        <!-- Score Counters & Quick Navigation -->
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-3">
+          <!-- Section 1 Score -->
+          <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-bold text-emerald-800">الأساسي (20):</span>
+            <span id="score-sec1" class="chem-text text-sm font-extrabold text-emerald-700">0 / 20</span>
+          </div>
+
+          <!-- Section 2 Score -->
+          <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-bold text-amber-800">Advanced (24+6):</span>
+            <span id="score-sec2" class="chem-text text-sm font-extrabold text-amber-700">0 / 30</span>
+          </div>
+
+          <!-- Desktop Reset Button -->
+          <button onclick="resetAll()" class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-slate-200 transition cursor-pointer">
+            <span>إعادة المحاولة</span>
+            <span>↺</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section Jump Links -->
+      <div class="flex items-center gap-2 mt-2.5 pt-2 border-t border-slate-100 overflow-x-auto">
+        <a href="#section-basic" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition whitespace-nowrap">
+          📘 القسم الأول: الأسئلة الأولى (20 سؤال)
+        </a>
+        <a href="#section-advanced" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200/70 transition whitespace-nowrap">
+          🔥 القسم الثاني: Advanced (30 سؤال)
+        </a>
+        <div class="mr-auto text-xs text-slate-500 hidden sm:block">
+          تم حل: <span id="total-answered" class="font-bold text-slate-800 chem-text">0</span> من <span class="chem-text font-bold">50</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-14">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: BASIC EXAM (20 QUESTIONS)                      -->
+    <!-- ========================================================= -->
+    <section id="section-basic" class="scroll-mt-32">
+      <div class="bg-gradient-to-l from-indigo-600 to-blue-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg mb-8 relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wide mb-3">
+            الجزء الأول • Practice Exam (20 Questions)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">
+            الأسئلة الأولى للـ <span class="chem-text">Alkyl Halides</span>
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+            هذا القسم يضم أول 20 سؤال لتأسيس وفهم القواعد الأساسية (التصنيف، التسمية، قوة المجموعات المغادرة، النيوكليوفيلات، والمذيبات، وميكانيكيات <span class="chem-text font-semibold">S<sub>N</sub>1 / S<sub>N</sub>2 / E1 / E2</span>). اختر الإجابة وسيظهر لك التفسير فوراً.
+          </p>
+        </div>
+        <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-white/10 rounded-full blur-2xl"></div>
+      </div>
+
+      <!-- Container for Basic 20 Questions -->
+      <div id="basic-questions-container" class="space-y-6"></div>
+    </section>
+
+    <!-- Visual Divider Between Sections -->
+    <div class="relative py-4">
+      <div class="absolute inset-0 flex items-center" aria-hidden="true">
+        <div class="w-full border-t-2 border-dashed border-slate-300"></div>
+      </div>
+      <div class="relative flex justify-center">
+        <span class="bg-slate-50 px-4 py-1.5 rounded-full text-sm font-extrabold text-amber-700 border border-amber-300 shadow-xs">
+          ⬇️ الانتقال إلى مستوى الأفكار المتقدمة (Advanced) ⬇️
+        </span>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: ADVANCED EXAM (30 QUESTIONS)                   -->
+    <!-- ========================================================= -->
+    <section id="section-advanced" class="scroll-mt-32">
+      <div class="bg-gradient-to-l from-slate-900 via-slate-800 to-amber-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl mb-8 border border-amber-500/30 relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+              ⚡ ADVANCED LEVEL
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold">
+              الجزء الثاني • 30 سؤال أفكار متقدمة
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">
+            أسئلة <span class="chem-text text-amber-400">Alkyl Halides — Advanced</span> (30 سؤال)
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            يحتوي هذا القسم على 30 سؤال متقدم (<span class="chem-text">Part A: Q1–Q24</span> اختيار من متعدد بأفكار عميقة + <span class="chem-text">Part B: Q25–Q30</span> مسائل استنتاجية ومقالية تفاعلية) لاختبار إتقانك الكامل لجميع الحالات والاستثناءات.
+          </p>
+        </div>
+        <div class="absolute -left-12 -top-12 w-52 h-52 bg-amber-500/15 rounded-full blur-2xl"></div>
+      </div>
+
+      <!-- Part A Header -->
+      <div class="mb-6 flex items-center gap-3">
+        <div class="h-8 w-1.5 bg-amber-500 rounded-full"></div>
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">
+            أولاً: أسئلة الاختيار من متعدد المتقدمة (<span class="chem-text">Part A: Q1 – Q24</span>)
+          </h3>
+          <p class="text-xs text-slate-500">اضغط على أي اختيار لعرض التقييم والشرح المباشر</p>
+        </div>
+      </div>
+
+      <!-- Container for Advanced MCQ (Q1-Q24) -->
+      <div id="advanced-mcq-container" class="space-y-6 mb-12"></div>
+
+      <!-- Part B Header -->
+      <div class="mb-6 flex items-center gap-3 pt-4 border-t border-slate-200">
+        <div class="h-8 w-1.5 bg-purple-600 rounded-full"></div>
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">
+            ثانياً: المسائل الاستنتاجية والمقالية (<span class="chem-text">Part B: Q25 – Q30</span>)
+          </h3>
+          <p class="text-xs text-slate-500">اختر الإجابة التفاعلية لكل مسألة أو اعرض خطوات الحل النموذجية الكاملة فوراً</p>
+        </div>
+      </div>
+
+      <!-- Container for Advanced Written/Interactive (Q25-Q30) -->
+      <div id="advanced-written-container" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-16 py-8 text-center text-sm text-slate-500">
+    <p class="font-semibold text-slate-700">تم إعداد هذا الاختبار التفاعلي بناءً على ملفي <span class="chem-text">Alkyl Halides Exam</span> & <span class="chem-text">Advanced Exam</span> بالكامل (50 سؤال).</p>
+    <p class="text-xs mt-1">بالتوفيق في المذاكرة والامتحان! 🎯</p>
+  </footer>
+
+  <!-- Custom Toast Notification for Reset -->
+  <div id="toast-msg" class="fixed bottom-5 left-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-bold items-center gap-2">
+    <span>✅</span>
+    <span>تم تصفير جميع الإجابات بنجاح! يمكنك البدء من جديد.</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: SECTION 1 - BASIC EXAM (20 QUESTIONS)
+    // =========================================================================
+    const basicQuestions = [
+      {
+        id: 1,
+        question: "Rank the following alkyl halides (same halogen) in order of increasing S<sub>N</sub>1 reactivity.",
+        options: [
+          { key: "a", text: "(CH<sub>3</sub>)<sub>3</sub>C–Br &lt; (CH<sub>3</sub>)<sub>2</sub>CH–Br &lt; CH<sub>3</sub>CH<sub>2</sub>–Br" },
+          { key: "b", text: "CH<sub>3</sub>CH<sub>2</sub>–Br &lt; (CH<sub>3</sub>)<sub>2</sub>CH–Br &lt; (CH<sub>3</sub>)<sub>3</sub>C–Br" },
+          { key: "c", text: "(CH<sub>3</sub>)<sub>2</sub>CH–Br &lt; CH<sub>3</sub>CH<sub>2</sub>–Br &lt; (CH<sub>3</sub>)<sub>3</sub>C–Br" },
+          { key: "d", text: "All three react at the same rate" }
+        ],
+        correct: "b",
+        whyWrong: {
+          a: "هذا الترتيب معكوس! الترتيب (a) يمثل سرعة تفاعل S<sub>N</sub>2 وليس S<sub>N</sub>1، لأن الكربوكاتيون الأولي (1°) غير مستقر إطلاقاً.",
+          c: "خطأ؛ الهاليد الثانوي (2°) أكثر استقراراً وأسرع في S<sub>N</sub>1 من الأولي (1°) وليس العكس.",
+          d: "خطأ؛ سرعة S<sub>N</sub>1 تعتمد كلياً على استقرار الكربوكاتيون المتكون في الخطوة البطيئة، وهو يختلف بشدة بين 1° و 2° و 3°."
+        },
+        explanation: "تعتمد سرعة تفاعل <b>S<sub>N</sub>1</b> على استقرار الكربوكاتيون المتكون (Carbocation stability): الكربوكاتيون الثالثي (3°) هو الأكثر استقراراً بفضل تأثير الحث وفرط الاقتران (Hyperconjugation) لثلاث مجموعات ألكيل، يليه الثانوي (2°)، ثم الأولي (1°). لذا الترتيب التصاعدي هو: <b>1° &lt; 2° &lt; 3°</b>."
+      },
+      {
+        id: 2,
+        question: "(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>Br is classified as a:",
+        options: [
+          { key: "a", text: "Secondary (2°) alkyl halide" },
+          { key: "b", text: "Primary (1°) alkyl halide" },
+          { key: "c", text: "Tertiary (3°) alkyl halide" },
+          { key: "d", text: "Vinyl halide" }
+        ],
+        correct: "b",
+        whyWrong: {
+          a: "خطأ؛ ذرة الكربون الحاملة للبروم هي –CH<sub>2</sub>Br، وهي متصلة بذرة كربون واحدة فقط (CH)، لذا ليست ثانوية.",
+          c: "خطأ؛ لا تنخدع بوجود مجموعتي ميثيل في الطرف الآخر؛ التفرع بعيد عن ذرة الكربون المرتبطة بالهالوجين.",
+          d: "خطأ؛ لا توجد رابطة ثنائية C=C في المركب، فجميع الروابط مشبعة (sp<sup>3</sup>)."
+        },
+        explanation: "لتصنيف هاليد الألكيل ننظر إلى <b>ذرة الكربون المتصلة مباشرة بالهالوجين (C–Br)</b>: هنا هي مجموعة –CH<sub>2</sub>– متصلة بذرة كربون واحدة فقط (مجموعة الأيزوبروبيل)، لذلك فهو <b>Primary (1°) alkyl halide</b>."
+      },
+      {
+        id: 3,
+        question: "What is the IUPAC name of CH<sub>3</sub>CH<sub>2</sub>CH(Cl)CH<sub>2</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>?",
+        options: [
+          { key: "a", text: "3-chloro-5-methylhexane" },
+          { key: "b", text: "2-methyl-4-chlorohexane" },
+          { key: "c", text: "4-chloro-2-methylhexane" },
+          { key: "d", text: "4-chloro-2-ethylpentane" }
+        ],
+        correct: "c",
+        whyWrong: {
+          a: "خطأ في الترقيم؛ الترقيم من اليسار يعطي التفرعات أرقام (3, 5)، بينما الترقيم من اليمين يعطي أرقاماً أقل (2, 4).",
+          b: "خطأ في الترتيب الأبجدي؛ حرف (c) في chloro يسبق حرف (m) في methyl أبجدياً فيجب كتابته أولاً.",
+          d: "خطأ؛ أطول سلسلة كربونية متصلة تحتوي على 6 ذرات كربون (hexane) وليس 5 (pentane)."
+        },
+        explanation: "أطول سلسلة كربونية هي <b>hexane</b> (6 كربونات). نرقم من الطرف الأقرب لأول تفرع (من اليمين) لنحصل على الترقيم (2, 4) بدلاً من (3, 5)، ثم نرتب التفرعات أبجدياً (<b>chloro</b> قبل <b>methyl</b>) ليصبح الاسم: <b>4-chloro-2-methylhexane</b>."
+      },
+      {
+        id: 4,
+        question: "Vinyl and aryl halides are much less reactive in substitution than alkyl halides mainly because the C(sp<sup>2</sup>)–X bond is:",
+        options: [
+          { key: "a", text: "Longer and weaker, so it is harder to form" },
+          { key: "b", text: "Sterically hindered but the same strength as C(sp<sup>3</sup>)–X" },
+          { key: "c", text: "Unable to hold a halogen atom" },
+          { key: "d", text: "Shorter and stronger than the C(sp<sup>3</sup>)–X bond" }
+        ],
+        correct: "d",
+        whyWrong: {
+          a: "خطأ؛ تهجين sp<sup>2</sup> يمتلك نسبة s-character أعلى (33.3% مقارنة بـ 25% في sp<sup>3</sup>)، مما يجعل الرابطة أقصر وأقوى وليس أطول وأضعف.",
+          b: "خطأ؛ الرابطة أقوى بكثير من C(sp<sup>3</sup>)–X كما أن كاتيون الفينيل والأريل غير مستقرين للغاية.",
+          c: "خطأ؛ الرابطة مستقرة جداً لدرجة يصعب كسرها في تفاعلات الاستبدال العادية."
+        },
+        explanation: "في هاليدات الفينيل والأريل، ترتبط ذرة الهالوجين بكربون مهجن <b>sp<sup>2</sup></b>. وبسبب زيادة نسبة صفة المدار s (s-character)، تكون الرابطة <b>C(sp<sup>2</sup>)–X أقصر وأقوى</b> ويصعب كسرها، مما يمنع تفاعلات S<sub>N</sub>1 و S<sub>N</sub>2."
+      },
+      {
+        id: 5,
+        question: "Which statement about leaving groups is correct?",
+        options: [
+          { key: "a", text: "The weaker the base, the better the leaving group" },
+          { key: "b", text: "The stronger the base, the better the leaving group" },
+          { key: "c", text: "Fluoride is the best leaving group among the halogens" },
+          { key: "d", text: "Leaving group ability has no effect on the reaction rate" }
+        ],
+        correct: "a",
+        whyWrong: {
+          b: "خطأ تماماً؛ القواعد القوية (مثل OH<sup>−</sup> و F<sup>−</sup>) غير مستقرة بمفردها وترتبط بقوة بالكربون، لذا فهي مجموعات مغادرة سيئة جداً.",
+          c: "خطأ؛ أيون الفلوريد F<sup>−</sup> هو أقوى قاعدة بين الهاليدات (لأن HF حمض ضعيف)، وبالتالي هو أسوأ مجموعة مغادرة بين الهالوجينات.",
+          d: "خطأ؛ كسر الرابطة C–X يحدث في الخطوة المحددة للسرعة (Rate-determining step) في كل من S<sub>N</sub>1 و S<sub>N</sub>2."
+        },
+        explanation: "القاعدة الذهبية في الكيمياء العضوية: <b>كلما كانت القاعدة أضعف (أكثر استقراراً بمفردها)، كانت مجموعة مغادرة أفضل (Better leaving group)</b>، مثل I<sup>−</sup> و Br<sup>−</sup>."
+      },
+      {
+        id: 6,
+        question: "Which order correctly shows increasing rate of S<sub>N</sub>2 with the same nucleophile?",
+        options: [
+          { key: "a", text: "CH<sub>3</sub>CH<sub>2</sub>I &lt; CH<sub>3</sub>CH<sub>2</sub>Br &lt; CH<sub>3</sub>CH<sub>2</sub>Cl &lt; CH<sub>3</sub>CH<sub>2</sub>F" },
+          { key: "b", text: "CH<sub>3</sub>CH<sub>2</sub>F &lt; CH<sub>3</sub>CH<sub>2</sub>Cl &lt; CH<sub>3</sub>CH<sub>2</sub>I &lt; CH<sub>3</sub>CH<sub>2</sub>Br" },
+          { key: "c", text: "CH<sub>3</sub>CH<sub>2</sub>Cl &lt; CH<sub>3</sub>CH<sub>2</sub>F &lt; CH<sub>3</sub>CH<sub>2</sub>Br &lt; CH<sub>3</sub>CH<sub>2</sub>I" },
+          { key: "d", text: "CH<sub>3</sub>CH<sub>2</sub>F &lt; CH<sub>3</sub>CH<sub>2</sub>Cl &lt; CH<sub>3</sub>CH<sub>2</sub>Br &lt; CH<sub>3</sub>CH<sub>2</sub>I" }
+        ],
+        correct: "d",
+        whyWrong: {
+          a: "خطأ؛ هذا الترتيب تنازلي وليس تصاعدي (I<sup>−</sup> هو الأسرع وليس الأبطأ).",
+          b: "خطأ؛ اليوديد I<sup>−</sup> مجموعة مغادرة أفضل وأسرع من البروميد Br<sup>−</sup> لأن رابطة C–I أضعف.",
+          c: "خطأ؛ الكلوريد Cl<sup>−</sup> مجموعة مغادرة أفضل من الفلوريد F<sup>−</sup> وليس أبطأ منه."
+        },
+        explanation: "تزداد جودة المجموعة المغادرة كلما اتجهنا لأسفل في مجموعة الهالوجينات (بسبب كبر الحجم وضعف الرابطة C–X وزيادة استقرار الأنيون): <b>F<sup>−</sup> &lt; Cl<sup>−</sup> &lt; Br<sup>−</sup> &lt; I<sup>−</sup></b>، وبالتالي تزداد سرعة التفاعل بنفس الترتيب."
+      },
+      {
+        id: 7,
+        question: "Which list shows the nucleophiles in order of increasing strength?",
+        options: [
+          { key: "a", text: "OH<sup>−</sup> &lt; CH<sub>3</sub>COO<sup>−</sup> &lt; H<sub>2</sub>O" },
+          { key: "b", text: "H<sub>2</sub>O &lt; OH<sup>−</sup> &lt; CH<sub>3</sub>COO<sup>−</sup>" },
+          { key: "c", text: "H<sub>2</sub>O &lt; CH<sub>3</sub>COO<sup>−</sup> &lt; OH<sup>−</sup>" },
+          { key: "d", text: "CH<sub>3</sub>COO<sup>−</sup> &lt; H<sub>2</sub>O &lt; OH<sup>−</sup>" }
+        ],
+        correct: "c",
+        whyWrong: {
+          a: "خطأ؛ هذا الترتيب تنازلي من الأقوى للأضعف، والمطلوب الترتيب التصاعدي (increasing).",
+          b: "خطأ؛ أيون الهيدروكسيد OH<sup>−</sup> أقوى كنيوكليوفيل من الأسيتات CH<sub>3</sub>COO<sup>−</sup> لأن شحنته السالبة مركزة على ذرة أكسجين واحدة، بينما في الأسيتات تتوزع بالرنين (Resonance).",
+          d: "خطأ؛ الأنيون المشحون سالباً (CH<sub>3</sub>COO<sup>−</sup>) دائماً أقوى كنيوكليوفيل من الجزيء المتعادل (H<sub>2</sub>O)."
+        },
+        explanation: "الجزيء المتعادل <b>H<sub>2</sub>O</b> نيوكليوفيل ضعيف، يليه أنيون الأسيتات <b>CH<sub>3</sub>COO<sup>−</sup></b> (متوسط القوة بسبب استقرار الشحنة بالرنين)، وأقواهم هو أنيون الهيدروكسيد <b>OH<sup>−</sup></b> ذو الشحنة السالبة المركزة والقاعدية العالية."
+      },
+      {
+        id: 8,
+        question: "Which pair contains only polar aprotic solvents?",
+        options: [
+          { key: "a", text: "H<sub>2</sub>O and ROH" },
+          { key: "b", text: "DMSO and acetone" },
+          { key: "c", text: "ROH and DMF" },
+          { key: "d", text: "H<sub>2</sub>O and DMSO" }
+        ],
+        correct: "b",
+        whyWrong: {
+          a: "خطأ؛ كل من الماء H<sub>2</sub>O والكحول ROH مذيبات قطبية بروتونية (Polar protic) لاحتوائها على رابطة O–H.",
+          c: "خطأ؛ الكحول ROH مذيب بروتوني (Protic)، بينما DMF مذيب لابروتوني (Aprotic).",
+          d: "خطأ؛ الماء H<sub>2</sub>O مذيب بروتوني (Protic) يرتبط بروابط هيدروجينية مع النيوكليوفيل."
+        },
+        explanation: "المذيبات القطبية اللابروتونية (<b>Polar aprotic solvents</b>) لا تحتوي على هيدروجين حمضي مرتبط بـ O أو N، وأشهرها: <b>DMSO, Acetone, DMF, Acetonitrile</b>. وهي تسرّع تفاعلات S<sub>N</sub>2 لأنها لا تحيط بالنيوكليوفيل بروابط هيدروجينية."
+      },
+      {
+        id: 9,
+        question: "In an S<sub>N</sub>2 reaction, the concentrations of both the alkyl halide and the nucleophile are doubled. The rate:",
+        options: [
+          { key: "a", text: "Doubles" },
+          { key: "b", text: "Stays the same" },
+          { key: "c", text: "Increases four-fold" },
+          { key: "d", text: "Is cut in half" }
+        ],
+        correct: "c",
+        whyWrong: {
+          a: "خطأ؛ تتضاعف السرعة مرتين فقط إذا ضاعفنا تركيز مادة واحدة فقط، أما هنا فضاعفنا الاثنين معاً.",
+          b: "خطأ؛ قانون السرعة يعتمد طردياً على تركيز المتفاعلين.",
+          d: "خطأ؛ زيادة التركيز تزيد من التصادمات الفعالة فتزيد السرعة ولا تقللها."
+        },
+        explanation: "تفاعل <b>S<sub>N</sub>2</b> ثنائي الجزيئية (Bimolecular)، وقانون سرعته هو: <span class='chem-text font-bold'>Rate = k[RX][Nu<sup>−</sup>]</span>. بمضاعفة تركيز كل منهما (2 × 2 = 4)، تزداد سرعة التفاعل <b>أربعة أضعاف (Four-fold)</b>."
+      },
+      {
+        id: 10,
+        question: "In an S<sub>N</sub>1 reaction, the alkyl halide concentration is doubled and the nucleophile concentration is tripled. The rate:",
+        options: [
+          { key: "a", text: "Doubles" },
+          { key: "b", text: "Triples" },
+          { key: "c", text: "Increases six-fold" },
+          { key: "d", text: "Does not change" }
+        ],
+        correct: "a",
+        whyWrong: {
+          b: "خطأ؛ النيوكليوفيل لا يشارك في الخطوة البطيئة المحددة للسرعة، فزيادة تركيزه 3 أضعاف ليس لها أي تأثير.",
+          c: "خطأ؛ هذا ينطبق فقط لو كان التفاعل S<sub>N</sub>2 (2 × 3 = 6)، لكن التفاعل هنا S<sub>N</sub>1.",
+          d: "خطأ؛ تركيز هاليد الألكيل [RX] موجود في قانون السرعة وقد تضاعف."
+        },
+        explanation: "قانون سرعة تفاعل <b>S<sub>N</sub>1</b> يعتمد فقط على تركيز هاليد الألكيل: <span class='chem-text font-bold'>Rate = k[RX]</span> ولا يعتمد إطلاقاً على تركيز النيوكليوفيل. لذا مضاعفة [RX] تجعل السرعة <b>تتضاعف (Doubles)</b> فقط."
+      },
+      {
+        id: 11,
+        question: "A 3° alkyl halide with a stereogenic center reacts with H<sub>2</sub>O by S<sub>N</sub>1. The expected result is:",
+        options: [
+          { key: "a", text: "One product, with inversion of configuration" },
+          { key: "b", text: "One product, with retention of configuration" },
+          { key: "c", text: "No reaction" },
+          { key: "d", text: "Two products (retention and inversion)" }
+        ],
+        correct: "d",
+        whyWrong: {
+          a: "خطأ؛ الانعكاس الكامل (Inversion only) يحدث في تفاعل S<sub>N</sub>2 فقط وليس S<sub>N</sub>1.",
+          b: "خطأ؛ الاحتفاظ الكامل بالترتيب الفراغي لا يحدث بمفرده لأن الكربوكاتيون الوسيط مستوٍ.",
+          c: "خطأ؛ الهاليد الثالثي (3°) مع مذيب قطبي بروتوني مثل الماء يتفاعل بسهولة عبر S<sub>N</sub>1."
+        },
+        explanation: "في ميكانيكية <b>S<sub>N</sub>1</b> يتكون كربوكاتيون وسيط مستوٍ (<b>Planar sp<sup>2</sup> carbocation</b>)، فيستطيع الماء الهجوم من الوجهين الأمامي والخلفي بنفس الاحتمال، مما يعطي <b>ناتجين (Retention + Inversion / خليط راسيمي)</b>."
+      },
+      {
+        id: 12,
+        question: "(R)-2-bromobutane reacts with OH<sup>−</sup> by an S<sub>N</sub>2 mechanism. The product is:",
+        options: [
+          { key: "a", text: "(R)-2-butanol only" },
+          { key: "b", text: "(S)-2-butanol only" },
+          { key: "c", text: "A racemic mixture of 2-butanol" },
+          { key: "d", text: "2-butanol with no stereogenic center" }
+        ],
+        correct: "b",
+        whyWrong: {
+          a: "خطأ؛ تفاعل S<sub>N</sub>2 يتم بالهجوم الخلفي (Backside attack) مما يعكس الترتيب الفراغي من R إلى S.",
+          c: "خطأ؛ الخليط الراسيمي يتكون في تفاعل S<sub>N</sub>1 وليس S<sub>N</sub>2.",
+          d: "خطأ؛ ذرة الكربون رقم 2 في 2-butanol لا تزال متصلة بـ 4 مجموعات مختلفة (–OH, –H, –CH<sub>3</sub>, –CH<sub>2</sub>CH<sub>3</sub>) فهي مركز كيرالي."
+        },
+        explanation: "تفاعل <b>S<sub>N</sub>2</b> يتم عبر هجوم خلفي (<b>Backside attack</b>) من النيوكليوفيل عكس اتجاه المجموعة المغادرة، مما يؤدي إلى انعكاس كامل للتوزيع الفراغي (Walden inversion)، فيتحول المتشكل (R) إلى <b>(S)-2-butanol فقط</b>."
+      },
+      {
+        id: 13,
+        question: "Why do 3° alkyl halides not undergo S<sub>N</sub>2 reactions?",
+        options: [
+          { key: "a", text: "The carbocation formed is too stable" },
+          { key: "b", text: "The nucleophile is always too weak" },
+          { key: "c", text: "Steric hindrance blocks the backside attack" },
+          { key: "d", text: "The C–X bond is too strong" }
+        ],
+        correct: "c",
+        whyWrong: {
+          a: "خطأ؛ استقرار الكربوكاتيون يفسر لماذا تفضل الهاليدات الثالثية S<sub>N</sub>1، لكنه لا يفسر فشل S<sub>N</sub>2.",
+          b: "خطأ؛ حتى مع أقوى النيوكليوفيلات لا يحدث S<sub>N</sub>2 على الهاليد الثالثي.",
+          d: "خطأ؛ رابطة C–X في الهاليد الثالثي ليست أقوى من الأولي، بل تنكسر بسهولة في S<sub>N</sub>1."
+        },
+        explanation: "يتطلب تفاعل <b>S<sub>N</sub>2</b> هجوماً خلفياً مباشراً على ذرة الكربون، وفي الهاليدات الثالثية (3°) تحيط ثلاث مجموعات ألكيل ضخمة بالكربون فتسبب <b>إعاقة فراغية (Steric hindrance)</b> تمنع وصول النيوكليوفيل تماماً."
+      },
+      {
+        id: 14,
+        question: "A 2° alkyl halide is treated with a strong nucleophile such as SH<sup>−</sup>. What is expected?",
+        options: [
+          { key: "a", text: "A mixture of S<sub>N</sub>2 and E2 products" },
+          { key: "b", text: "S<sub>N</sub>1 only" },
+          { key: "c", text: "E1 only" },
+          { key: "d", text: "No reaction" }
+        ],
+        correct: "a",
+        whyWrong: {
+          b: "خطأ؛ تفاعلات S<sub>N</sub>1 و E1 تحتاج إلى نيوكليوفيل/قاعدة ضعيفة مثل الماء أو الكحول، وليس نيوكليوفيل قوي.",
+          c: "خطأ؛ النيوكليوفيل القوي يهاجم مباشرة دون انتظار تأين الهاليد لتكوين كربوكاتيون.",
+          d: "خطأ؛ الهاليد الثانوي نشط ويتفاعل بسرعة مع النيوكليوفيلات القوية."
+        },
+        explanation: "الهاليدات الثانوية (<b>2° alkyl halides</b>) تقع في المنطقة الوسطى؛ فعند معالجتها بنيوكليوفيل قوي (مثل SH<sup>−</sup> أو OR<sup>−</sup>) يحدث تنافس ويعطي <b>خليطاً من S<sub>N</sub>2 و E2</b> (ويغلب S<sub>N</sub>2 إذا كان النيوكليوفيل قاعدة ضعيفة مثل SH<sup>−</sup> في مذيب لابروتوني)."
+      },
+      {
+        id: 15,
+        question: "A 1° alkyl halide is treated with a strong, bulky base such as DBU. The major pathway is:",
+        options: [
+          { key: "a", text: "S<sub>N</sub>2" },
+          { key: "b", text: "E2" },
+          { key: "c", text: "S<sub>N</sub>1" },
+          { key: "d", text: "E1" }
+        ],
+        correct: "b",
+        whyWrong: {
+          a: "خطأ؛ صحيح أن الهاليد الأولي يفضل S<sub>N</sub>2 مع النيوكليوفيلات العادية، لكن القاعدة الضخمة (Bulky base) مثل DBU أو t-BuO<sup>−</sup> تعاني من إعاقة فراغية تمنعها من الوصول للكربون.",
+          c: "خطأ؛ الهاليد الأولي لا يكوّن كربوكاتيون 1° غير مستقر.",
+          d: "خطأ؛ E1 يحتاج كربوكاتيون مستقر وقاعدة ضعيفة."
+        },
+        explanation: "عند استخدام <b>قاعدة قوية ضخمة (Strong, bulky base)</b> مثل DBU أو KOt-Bu مع هاليد أولي (1°)، تمنع الإعاقة الفراغية الهجوم على الكربون (S<sub>N</sub>2)، فتتجه القاعدة لانتزاع بروتون بيتا (β-H) الخارجي بسهولة ليعطي ناتج <b>E2</b> كمسار رئيسي."
+      },
+      {
+        id: 16,
+        question: "A 3° alkyl halide is dissolved in ethanol (weak nucleophile, protic solvent). What is expected?",
+        options: [
+          { key: "a", text: "S<sub>N</sub>2 only" },
+          { key: "b", text: "E2 only" },
+          { key: "c", text: "A mixture of S<sub>N</sub>1 and E1 products" },
+          { key: "d", text: "A mixture of S<sub>N</sub>2 and E2 products" }
+        ],
+        correct: "c",
+        whyWrong: {
+          a: "خطأ؛ الهاليد الثالثي لا يتفاعل بـ S<sub>N</sub>2 أبداً بسبب الإعاقة الفراغية.",
+          b: "خطأ؛ E2 يتطلب قاعدة قوية، بينما الإيثانول قاعدة ونيوكليوفيل ضعيف.",
+          d: "خطأ؛ S<sub>N</sub>2 مستحيل مع 3° والإيثانول ضعيف فلا يحدث E2."
+        },
+        explanation: "الهاليد الثالثي (3°) في مذيب قطبي بروتوني ونيوكليوفيل ضعيف (<b>Ethanol</b>) يتأين بسهولة ليعطي كربوكاتيون ثالثي مستقر، والذي ينقسم بين هجوم الإيثانول (<b>S<sub>N</sub>1</b>) وفقد بروتون (<b>E1</b>)، فينتج <b>خليط من S<sub>N</sub>1 و E1</b>."
+      },
+      {
+        id: 17,
+        question: "How many different alkenes can form when 2-bromo-2-methylbutane, (CH<sub>3</sub>)<sub>2</sub>C(Br)CH<sub>2</sub>CH<sub>3</sub>, undergoes elimination?",
+        options: [
+          { key: "a", text: "1" },
+          { key: "b", text: "2" },
+          { key: "c", text: "3" },
+          { key: "d", text: "4" }
+        ],
+        correct: "b",
+        whyWrong: {
+          a: "خطأ؛ هناك نوعان مختلفان من ذرات كربون بيتا (β-carbons) الحاملة للهيدروجين.",
+          c: "خطأ؛ مجموعتا الميثيل المرتبطتان بكربون البروم متماثلتان تماماً وتعطيان نفس الألكين، لذا العدد 2 وليس 3.",
+          d: "خطأ؛ لا يوجد سوى نوعين من β-carbons غير المتكافئة."
+        },
+        explanation: "في المركب <span class='chem-text'>(CH<sub>3</sub>)<sub>2</sub>C(Br)CH<sub>2</sub>CH<sub>3</sub></span> توجد مجموعتا CH<sub>3</sub> متماثلتان (تعطيان ألكين واحد: 2-methylbut-1-ene) ومجموعة CH<sub>2</sub> مختلفة (تعطي ألكين ثانٍ: 2-methylbut-2-ene). إذن يتكون <b>2 ألكين مختلفين</b>."
+      },
+      {
+        id: 18,
+        question: "According to Zaitsev's rule, what is the major product of the elimination in the previous question?",
+        options: [
+          { key: "a", text: "2-methylbut-1-ene" },
+          { key: "b", text: "3-methylbut-1-ene" },
+          { key: "c", text: "2-methylbut-2-ene" },
+          { key: "d", text: "2-methylbutane" }
+        ],
+        correct: "c",
+        whyWrong: {
+          a: "خطأ؛ 2-methylbut-1-ene هو ألكين ثنائي الاستبدال (Disubstituted)، وهو الناتج الثانوي (Minor) إلا إذا استخدمنا قاعدة ضخمة.",
+          b: "خطأ؛ هذا الألكين لا يمكن أن يتكون لأن الرابطة الثنائية يجب أن تشمل ذرة الكربون التي كانت تحمل البروم (C2).",
+          d: "خطأ؛ هذا ألكان مشبع وليس ألكين!"
+        },
+        explanation: "تنص <b>قاعدة زايتسيف (Zaitsev's rule)</b> على أن الألكين الأكثر استبدالاً (الأكثر استقراراً) هو الناتج الرئيسي: <b>2-methylbut-2-ene</b> ثلاثي الاستبدال (Trisubstituted)، لذا هو الناتج الرئيسي (Major)."
+      },
+      {
+        id: 19,
+        question: "Which of the following alkenes is the most stable?",
+        options: [
+          { key: "a", text: "2-methylpropene (geminal disubstituted)" },
+          { key: "b", text: "cis-2-butene" },
+          { key: "c", text: "1-butene" },
+          { key: "d", text: "trans-2-butene" }
+        ],
+        correct: "d",
+        whyWrong: {
+          a: "خطأ؛ الألكين التوأمي (geminal) أقل استقراراً من trans-2-butene.",
+          b: "خطأ؛ في المتشكل cis تتنافر مجموعتا الميثيل في نفس الجهة (Steric strain)، مما يجعله أقل استقراراً من trans.",
+          c: "خطأ؛ 1-butene أحادي الاستبدال (Monosubstituted)، وهو الأقل استقراراً بين الجميع."
+        },
+        explanation: "تزداد ثباتية الألكينات بزيادة عدد مجموعات الألكيل على الرابطة الثنائية، وعند التساوي في الاستبدال الثنائي يكون <b>trans-2-butene</b> هو الأكثر استقراراً لابتعاد مجموعتي الميثيل عن بعضهما وتقليل التنافر الفراغي."
+      },
+      {
+        id: 20,
+        question: "Which statement about the E1 and E2 mechanisms is correct?",
+        options: [
+          { key: "a", text: "They break and form the same number of bonds; the only difference is timing" },
+          { key: "b", text: "The rate of E1 depends on the concentration of the base" },
+          { key: "c", text: "E2 is favored by weak bases such as H<sub>2</sub>O" },
+          { key: "d", text: "E1 is a one-step process and E2 is a two-step process" }
+        ],
+        correct: "a",
+        whyWrong: {
+          b: "خطأ؛ سرعة E1 تعتمد فقط على [RX] ولا تعتمد على تركيز القاعدة.",
+          c: "خطأ؛ تفاعل E2 يتطلب قاعدة قوية (مثل OH<sup>−</sup> أو OR<sup>−</sup>) وليس قاعدة ضعيفة.",
+          d: "خطأ؛ العكس هو الصحيح! E2 يتم في خطوة واحدة متزامنة (One-step)، بينما E1 يتم في خطوتين (Two-step)."
+        },
+        explanation: "كلا التفاعلين E1 و E2 يكسران رابطة C–X ورابطة C–H ويكوّنان رابطة π جديدة (C=C). الفرق الجوهري هو <b>التوقيت (Timing)</b>: في E2 يحدث الكسر والتكوين في خطوة واحدة متزامنة، أما في E1 فينكسر C–X أولاً ثم C–H ثانياً."
+      }
+    ];
+
+    // =========================================================================
+    // DATA: SECTION 2 - ADVANCED EXAM PART A (Q1 - Q24)
+    // =========================================================================
+    const advancedMCQs = [
+      {
+        id: 1,
+        question: "Vinyl chloride (CH<sub>2</sub>=CH–Cl) is much less reactive than ethyl chloride in substitution reactions. The best explanation is:",
+        options: [
+          { key: "A", text: "The C–Cl bond is longer and weaker because the carbon is sp<sup>2</sup>-hybridized" },
+          { key: "B", text: "The C–Cl bond is shorter and stronger because the carbon is sp<sup>2</sup>-hybridized" },
+          { key: "C", text: "Vinyl chloride is a tertiary halide, so it is sterically hindered" },
+          { key: "D", text: "Cl<sup>−</sup> is a much stronger base when it leaves from an sp<sup>2</sup> carbon" }
+        ],
+        correct: "B",
+        whyWrong: {
+          A: "خطأ؛ المدار sp<sup>2</sup> أقرب للنواة من sp<sup>3</sup>، لذا الرابطة أقصر وأقوى وليس أطول وأضعف.",
+          C: "خطأ؛ كلوريد الفينيل ليس هاليداً ثالثياً (3°)، بل هو هاليد فينيل (Vinyl halide).",
+          D: "خطأ؛ قاعدية أيون الكلوريد Cl<sup>−</sup> خاصية ثابتة للأيون نفسه ولا تعتمد على مصدره."
+        },
+        explanation: "ذرة الكربون في كلوريد الفينيل مهجنة <b>sp<sup>2</sup></b> (نسبة 33% صفة s)، مما يجعل الرابطة <b>C–Cl أقصر وأقوى</b> ويصعب كسرها في تفاعلات الاستبدال مقارنة برابطة C(sp<sup>3</sup>)–Cl في كلوريد الإيثيل."
+      },
+      {
+        id: 2,
+        question: "How many of the following are tertiary (3°) alkyl halides?<br><span class='text-sm text-slate-600'>(i) 2-bromo-2-methylpropane &nbsp; (ii) 1-bromo-2,2-dimethylpropane &nbsp; (iii) 3-chloro-3-ethylpentane &nbsp; (iv) bromocyclohexane &nbsp; (v) 2-chloro-2-methylbutane &nbsp; (vi) 1-bromo-1-methylcyclohexane</span>",
+        options: [
+          { key: "A", text: "2" },
+          { key: "B", text: "3" },
+          { key: "C", text: "4" },
+          { key: "D", text: "5" }
+        ],
+        correct: "C",
+        whyWrong: {
+          A: "خطأ؛ راجع كل مركب بدقة، هناك 4 مركبات ثالثية.",
+          B: "خطأ؛ هناك 4 مركبات ثالثية وليس 3.",
+          D: "خطأ؛ المركب (ii) هو 1-bromo (أولي 1°) والمركب (iv) bromocyclohexane ثانوي (2°)."
+        },
+        explanation: "المركبات الثالثية (3°) هي <b>4 مركبات</b>: <b>(i)</b> و <b>(iii)</b> و <b>(v)</b> و <b>(vi)</b> لأن رقم ذرة الكربون الحاملة للهالوجين يحمل أيضاً مجموعة ألكيل ومتصل بـ 3 كربونات. أما (ii) فهو هاليد أولي (Neopentyl, 1°) و (iv) ثانوي (2°)."
+      },
+      {
+        id: 3,
+        question: "The IUPAC name of CH<sub>3</sub>CH<sub>2</sub>CH(Br)CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub> is:",
+        options: [
+          { key: "A", text: "4-bromo-2-methylhexane" },
+          { key: "B", text: "3-bromo-5-methylhexane" },
+          { key: "C", text: "2-methyl-4-bromohexane" },
+          { key: "D", text: "3-bromo-1,1-dimethylpentane" }
+        ],
+        correct: "A",
+        whyWrong: {
+          B: "خطأ في الترقيم؛ الترقيم من الطرف الأقرب لأول تفرع يعطي (2, 4) وهو أقل من (3, 5).",
+          C: "خطأ في الترتيب الأبجدي؛ حرف (b) في bromo يسبق حرف (m) في methyl.",
+          D: "خطأ؛ إحدى مجموعتي الميثيل تدخل ضمن أطول سلسلة كربونية (hexane)."
+        },
+        explanation: "أطول سلسلة متصلة هي <b>hexane</b> (6 كربونات). نرقم من اليمين لإعطاء التفرعات أقل أرقام ممكنة (2 و 4 بدلاً من 3 و 5)، ونكتب <b>bromo</b> قبل <b>methyl</b> أبجدياً: <b>4-bromo-2-methylhexane</b>."
+      },
+      {
+        id: 4,
+        question: "In a reaction of an alkyl halide (RX) with a nucleophile (Nu<sup>−</sup>), doubling [RX] doubles the rate, while tripling [Nu<sup>−</sup>] does not change the rate. The mechanism is:",
+        options: [
+          { key: "A", text: "S<sub>N</sub>2" },
+          { key: "B", text: "E2" },
+          { key: "C", text: "Either S<sub>N</sub>2 or E2" },
+          { key: "D", text: "S<sub>N</sub>1 (or E1)" }
+        ],
+        correct: "D",
+        whyWrong: {
+          A: "خطأ؛ في S<sub>N</sub>2 مضاعفة [Nu<sup>−</sup>] ثلاث مرات ستضاعف السرعة 3 مرات.",
+          B: "خطأ؛ في E2 السرعة تعتمد على تركيز القاعدة/النيوكليوفيل أيضاً.",
+          C: "خطأ؛ كلاهما تفاعلات ثنائية الجزيئية (Second-order)."
+        },
+        explanation: "بما أن السرعة تتناسب طردياً مع [RX] فقط ولا تتأثر إطلاقاً بتركيز [Nu<sup>−</sup>]، فإن التفاعل من الرتبة الأولى (Unimolecular): <b>S<sub>N</sub>1 (أو E1)</b>."
+      },
+      {
+        id: 5,
+        question: "(R)-2-Bromobutane reacts with NaSH in DMSO. The major substitution product is:",
+        options: [
+          { key: "A", text: "(R)-butane-2-thiol only" },
+          { key: "B", text: "(S)-butane-2-thiol only" },
+          { key: "C", text: "A 1:1 mixture of (R)- and (S)-butane-2-thiol" },
+          { key: "D", text: "No substitution, because 2° halides cannot react by S<sub>N</sub>2" }
+        ],
+        correct: "B",
+        whyWrong: {
+          A: "خطأ؛ تفاعل S<sub>N</sub>2 يعكس التوزيع الفراغي ولا يحافظ عليه.",
+          C: "خطأ؛ الخليط الراسيمي 1:1 ينتج في S<sub>N</sub>1، لكن وجود NaSH (نيوكليوفيل قوي جداً وضعيف القاعدية) في DMSO (مذيب لابروتوني) يجعل التفاعل S<sub>N</sub>2 خالصاً.",
+          D: "خطأ؛ الهاليدات الثانوية تتفاعل بكفاءة عالية بـ S<sub>N</sub>2 مع النيوكليوفيلات القوية في المذيبات اللابروتونية."
+        },
+        explanation: "هاليد ثانوي (2°) + نيوكليوفيل قوي (SH<sup>−</sup>) في مذيب قطبي لابروتوني (DMSO) = <b>S<sub>N</sub>2</b> بهجوم خلفي وانعكاس للتوزيع الفراغي. وبما أن ترتيب أولويات CIP لم يتغير (–SH له نفس أولوية –Br)، يتحول (R) إلى <b>(S)-butane-2-thiol فقط</b>."
+      },
+      {
+        id: 6,
+        question: "Which alkyl halide gives TWO stereoisomeric substitution products when it reacts with H<sub>2</sub>O by an S<sub>N</sub>1 mechanism?",
+        options: [
+          { key: "A", text: "2-bromo-2-methylbutane" },
+          { key: "B", text: "3-bromo-3-methylpentane" },
+          { key: "C", text: "3-bromo-3-methylhexane" },
+          { key: "D", text: "Bromocyclohexane" }
+        ],
+        correct: "C",
+        whyWrong: {
+          A: "خطأ؛ الكربون رقم 2 متصل بمجموعتي ميثيل متماثلتين، لذا الناتج غير كيرالي (Achiral).",
+          B: "خطأ؛ الكربون رقم 3 متصل بمجموعتي إيثيل متماثلتين، لذا الناتج غير كيرالي.",
+          D: "خطأ؛ الهكسان الحلقي متماثل ولا يوجد به مركز كيرالي في الناتج."
+        },
+        explanation: "لكي يعطي تفاعل S<sub>N</sub>1 متشكلين فراغيين (Enantiomers: Retention + Inversion)، يجب أن يكون الناتج <b>كيـرالياً (Chiral)</b>. فقط في <b>3-bromo-3-methylhexane</b> تتصل ذرة الكربون C3 بأربع مجموعات مختلفة (ميثيل، إيثيل، بروبيل، وهيدروكسيل بعد الاستبدال)."
+      },
+      {
+        id: 7,
+        question: "Which of the following statements about S<sub>N</sub>2 reactions are correct?<br><span class='text-sm text-slate-600 block mt-1'>I. It occurs in one step, through a transition state in which both the nucleophile and the leaving group are partially bonded to carbon.<br>II. Polar protic solvents increase the rate because they stabilize the nucleophile by hydrogen bonding.<br>III. Increasing the number of alkyl groups on the C–X carbon decreases the rate.<br>IV. Only backside attack is possible, so the configuration is inverted.</span>",
+        options: [
+          { key: "A", text: "I, III and IV only" },
+          { key: "B", text: "I, II and III only" },
+          { key: "C", text: "II, III and IV only" },
+          { key: "D", text: "I, II, III and IV" }
+        ],
+        correct: "A",
+        whyWrong: {
+          B: "خطأ؛ العبارة II خاطئة لأن المذيبات البروتونية تحيط بالنيوكليوفيل وتبطئ S<sub>N</sub>2.",
+          C: "خطأ؛ العبارة II خاطئة والعبارة I صحيحة.",
+          D: "خطأ؛ العبارة II غير صحيحة."
+        },
+        explanation: "العبارات <b>I و III و IV صحيحة تماماً</b>. أما العبارة <b>II فخاطئة</b> لأن المذيبات القطبية البروتونية (Protic) تحيط بالنيوكليوفيل بروابط هيدروجينية وتقيده فتبطئ تفاعل S<sub>N</sub>2 (لذا نستخدم Polar aprotic solvents)."
+      },
+      {
+        id: 8,
+        question: "The S<sub>N</sub>2 reaction of CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br with sodium acetate (CH<sub>3</sub>COO<sup>−</sup>Na<sup>+</sup>) is run in ethanol. Which single change would increase the rate the most?",
+        options: [
+          { key: "A", text: "Replace acetate with H<sub>2</sub>O" },
+          { key: "B", text: "Replace Br with F" },
+          { key: "C", text: "Replace the substrate with (CH<sub>3</sub>)<sub>3</sub>CBr" },
+          { key: "D", text: "Replace ethanol with DMSO" }
+        ],
+        correct: "D",
+        whyWrong: {
+          A: "خطأ؛ الماء أضعف بكثير كنيوكليوفيل من الأسيتات، فهذا سيبطئ التفاعل.",
+          B: "خطأ؛ الفلوريد F<sup>−</sup> مجموعة مغادرة سيئة جداً مقارنة بالبروميد Br<sup>−</sup>.",
+          C: "خطأ؛ الهاليد الثالثي (CH<sub>3</sub>)<sub>3</sub>CBr يوقف تفاعل S<sub>N</sub>2 تماماً بسبب الإعاقة الفراغية."
+        },
+        explanation: "الإيثانول مذيب بروتوني يرتبط بأيون الأسيتات ويضعفه. استبدال الإيثانول بمذيب قطبي لابروتوني مثل <b>DMSO</b> يحرر أيون الأسيتات (Naked nucleophile) ويزيد سرعة تفاعل S<sub>N</sub>2 بشكل هائل."
+      },
+      {
+        id: 9,
+        question: "Which order of nucleophilic strength is correct?",
+        options: [
+          { key: "A", text: "CH<sub>3</sub>COO<sup>−</sup> &gt; CH<sub>3</sub>O<sup>−</sup> &gt; CH<sub>3</sub>OH" },
+          { key: "B", text: "CH<sub>3</sub>O<sup>−</sup> &gt; CH<sub>3</sub>COO<sup>−</sup> &gt; CH<sub>3</sub>OH" },
+          { key: "C", text: "CH<sub>3</sub>OH &gt; CH<sub>3</sub>O<sup>−</sup> &gt; CH<sub>3</sub>COO<sup>−</sup>" },
+          { key: "D", text: "CH<sub>3</sub>O<sup>−</sup> &gt; CH<sub>3</sub>OH &gt; CH<sub>3</sub>COO<sup>−</sup>" }
+        ],
+        correct: "B",
+        whyWrong: {
+          A: "خطأ؛ الميثوكسيد CH<sub>3</sub>O<sup>−</sup> أقوى من الأسيتات لأن شحنته السالبة غير مشتتة بالرنين.",
+          C: "خطأ؛ الكحول المتعادل CH<sub>3</sub>OH هو الأضعف وليس الأقوى.",
+          D: "خطأ؛ أيون الأسيتات المشحون سالباً أقوى من الكحول المتعادل."
+        },
+        explanation: "أيون الميثوكسيد <b>CH<sub>3</sub>O<sup>−</sup></b> يمتلك شحنة سالبة كاملة مركزة (قوي)، يليه أنيون الأسيتات <b>CH<sub>3</sub>COO<sup>−</sup></b> الذي تتوزع شحنته بالرنين (متوسط)، وأضعفهم الكحول المتعادل <b>CH<sub>3</sub>OH</b>."
+      },
+      {
+        id: 10,
+        question: "Alkyl fluorides are practically unreactive in both S<sub>N</sub>1 and S<sub>N</sub>2 reactions because:",
+        options: [
+          { key: "A", text: "The C–F bond is the longest of the C–X bonds" },
+          { key: "B", text: "Fluorine is too small to be attacked by a nucleophile" },
+          { key: "C", text: "F<sup>−</sup> is the most basic (least stable) halide anion, so it is the poorest leaving group" },
+          { key: "D", text: "Fluorine makes the carbon sp<sup>2</sup>-hybridized" }
+        ],
+        correct: "C",
+        whyWrong: {
+          A: "خطأ؛ رابطة C–F هي الأقصر والأقوى بين جميع روابط C–X.",
+          B: "خطأ؛ النيوكليوفيل يهاجم ذرة الكربون وليس ذرة الفلور.",
+          D: "خطأ؛ الكربون في هاليدات الألكيل يظل مهجناً sp<sup>3</sup>."
+        },
+        explanation: "أيون الفلوريد <b>F<sup>−</sup></b> هو الأقوى قاعدية والأقل استقراراً بين أنيونات الهاليدات (لأن HF حمض ضعيف)، ورابطة C–F قوية جداً، مما يجعله <b>أسوأ مجموعة مغادرة (Poorest leaving group)</b>."
+      },
+      {
+        id: 11,
+        question: "Which order of leaving-group ability is correct?",
+        options: [
+          { key: "A", text: "Br<sup>−</sup> &gt; Cl<sup>−</sup> &gt; F<sup>−</sup> &gt; OH<sup>−</sup>" },
+          { key: "B", text: "OH<sup>−</sup> &gt; F<sup>−</sup> &gt; Cl<sup>−</sup> &gt; Br<sup>−</sup>" },
+          { key: "C", text: "F<sup>−</sup> &gt; Cl<sup>−</sup> &gt; Br<sup>−</sup> &gt; OH<sup>−</sup>" },
+          { key: "D", text: "Br<sup>−</sup> &gt; OH<sup>−</sup> &gt; Cl<sup>−</sup> &gt; F<sup>−</sup>" }
+        ],
+        correct: "A",
+        whyWrong: {
+          B: "خطأ؛ هذا ترتيب القاعدية (Basicity) وليس جودة المجموعة المغادرة.",
+          C: "خطأ؛ ترتيب الهالوجينات معكوس.",
+          D: "خطأ؛ أيون الهيدروكسيد OH<sup>−</sup> قاعدة أقوى من الفلوريد F<sup>−</sup> (لأن الماء أضعف حمضية من HF)، لذا OH<sup>−</sup> هو الأسوأ على الإطلاق."
+        },
+        explanation: "ترتيب القاعدية هو: <span class='chem-text'>OH<sup>−</sup> &gt; F<sup>−</sup> &gt; Cl<sup>−</sup> &gt; Br<sup>−</sup></span>. وبما أن المجموعة المغادرة الأفضل هي القاعدة الأضعف، يكون الترتيب الصحيح: <b>Br<sup>−</sup> &gt; Cl<sup>−</sup> &gt; F<sup>−</sup> &gt; OH<sup>−</sup></b>."
+      },
+      {
+        id: 12,
+        question: "In the S<sub>N</sub>1 reaction of 2-bromo-2-methylpropane with water, the rate-determining step is:",
+        options: [
+          { key: "A", text: "Attack of H<sub>2</sub>O on the carbocation, giving an sp<sup>3</sup> carbon" },
+          { key: "B", text: "Simultaneous loss of Br<sup>−</sup> and attack by H<sub>2</sub>O" },
+          { key: "C", text: "Loss of Br<sup>−</sup> to give a planar carbocation, with the nucleophile taking part in this step" },
+          { key: "D", text: "Loss of Br<sup>−</sup> to give a planar sp<sup>2</sup> carbocation, with no involvement of the nucleophile" }
+        ],
+        correct: "D",
+        whyWrong: {
+          A: "خطأ؛ هجوم الماء على الكربوكاتيون هو الخطوة الثانية السريعة (Fast step).",
+          B: "خطأ؛ الخروج والهجوم المتزامنان يصفان تفاعل S<sub>N</sub>2.",
+          C: "خطأ؛ النيوكليوفيل لا يشارك إطلاقاً في خطوة التأين البطيئة."
+        },
+        explanation: "الخطوة المحددة للسرعة (RDS) في تفاعل S<sub>N</sub>1 هي <b>تأين الرابطة C–Br وخروج Br<sup>−</sup> لتكوين كربوكاتيون مستوٍ مهجن sp<sup>2</sup></b>، وذلك <b>دون أي تدخل من النيوكليوفيل</b>."
+      },
+      {
+        id: 13,
+        question: "Which conditions make 2-bromopentane react mainly by S<sub>N</sub>1 (together with E1)?",
+        options: [
+          { key: "A", text: "NaOH in DMSO" },
+          { key: "B", text: "NaSH in DMF" },
+          { key: "C", text: "H<sub>2</sub>O in methanol (weak nucleophile, protic solvent)" },
+          { key: "D", text: "NaOCH<sub>3</sub> in acetone" }
+        ],
+        correct: "C",
+        whyWrong: {
+          A: "خطأ؛ NaOH قاعدة قوية ومذيب DMSO لابروتوني، فيحدث E2 و S<sub>N</sub>2.",
+          B: "خطأ؛ NaSH في DMF يعطي S<sub>N</sub>2 بشكل رئيسي.",
+          D: "خطأ؛ NaOCH<sub>3</sub> قاعدة قوية في مذيب لابروتوني فيعطي E2/S<sub>N</sub>2."
+        },
+        explanation: "بالنسبة للهاليد الثانوي (2-bromopentane)، يحدد النيوكليوفيل والمذيب المسار: وجود <b>نيوكليوفيل ضعيف في مذيب قطبي بروتوني (H<sub>2</sub>O in methanol)</b> يشجع التأين وتكوين الكربوكاتيون عبر <b>S<sub>N</sub>1 + E1</b>."
+      },
+      {
+        id: 14,
+        question: "Assertion (A): S<sub>N</sub>1 reactions are faster in polar protic solvents (H<sub>2</sub>O, ROH) than in polar aprotic solvents.<br>Reason (R): Protic solvents stabilize the carbocation intermediate and the leaving group through solvation and hydrogen bonding.",
+        options: [
+          { key: "A", text: "Both A and R are true, and R explains A" },
+          { key: "B", text: "Both A and R are true, but R does not explain A" },
+          { key: "C", text: "A is true, R is false" },
+          { key: "D", text: "A is false, R is true" }
+        ],
+        correct: "A",
+        whyWrong: {
+          B: "خطأ؛ السبب R يفسر فعلياً لماذا تنخفض طاقة التنشيط وتزداد سرعة S<sub>N</sub>1 في المذيبات البروتونية.",
+          C: "خطأ؛ كلتا العبارتين صحيحتان علمياً.",
+          D: "خطأ؛ تفاعلات S<sub>N</sub>1 أسرع بالفعل في المذيبات القطبية البروتونية."
+        },
+        explanation: "العبارتان <b>A و R صحيحتان، و R يفسر A</b>؛ لأن المذيبات القطبية البروتونية تثبّت كلاً من الكربوكاتيون الموجب والمجموعة المغادرة السالبة (عبر الروابط الهيدروجينية والتميؤ)، مما يقلل طاقة الحالة الانتقالية."
+      },
+      {
+        id: 15,
+        question: "How many different β-carbons are there in 3-bromo-3-methylhexane, i.e. how many constitutionally different alkenes can form by elimination (ignoring E/Z isomers)?",
+        options: [
+          { key: "A", text: "2" },
+          { key: "B", text: "3" },
+          { key: "C", text: "4" },
+          { key: "D", text: "5" }
+        ],
+        correct: "B",
+        whyWrong: {
+          A: "خطأ؛ المجموعات الثلاث المرتبطة بكربون C3 جميعها مختلفة عن بعضها.",
+          C: "خطأ؛ ذرة الكربون C3 مرتبطة بالبروم وبـ 3 مجموعات كربونية فقط (وليس 4).",
+          D: "خطأ؛ عدد ذرات كربون بيتا لا يتجاوز 3."
+        },
+        explanation: "ذرة الكربون C3 في <span class='chem-text'>3-bromo-3-methylhexane</span> متصلة بثلاث مجموعات مختلفة: <b>ميثيل (–CH<sub>3</sub>)</b>، <b>إيثيل (–CH<sub>2</sub>CH<sub>3</sub>)</b>، و<b>بروبيل (–CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>)</b>. إذن توجد <b>3 ذرات كربون بيتا مختلفة</b> تعطي 3 ألكينات دستورية مختلفة."
+      },
+      {
+        id: 16,
+        question: "2-Bromo-2-methylbutane reacts with sodium ethoxide (a strong, non-bulky base). The major product is:",
+        options: [
+          { key: "A", text: "2-methylbut-1-ene" },
+          { key: "B", text: "3-methylbut-1-ene" },
+          { key: "C", text: "2-methylbutan-2-ol" },
+          { key: "D", text: "2-methylbut-2-ene" }
+        ],
+        correct: "D",
+        whyWrong: {
+          A: "خطأ؛ هذا ألكين ثنائي الاستبدال وهو الناتج الثانوي (Minor) مع القاعدة غير الضخمة.",
+          B: "خطأ؛ لا يمكن تكوين رابطة ثنائية بين C1 و C2 لأن البروم على C2.",
+          C: "خطأ؛ الهاليد الثالثي + قاعدة قوية يعطي تفاعل حذف (E2) فقط ولا يعطي استبدالاً."
+        },
+        explanation: "هاليد ثالثي + قاعدة قوية غير ضخمة (<b>NaOCH<sub>2</sub>CH<sub>3</sub></b>) يعطي تفاعل <b>E2</b> ويتبع <b>قاعدة زايتسيف</b>، فيكون الألكين ثلاثي الاستبدال <b>2-methylbut-2-ene</b> هو الناتج الرئيسي."
+      },
+      {
+        id: 17,
+        question: "Arrange the alkenes from MOST stable to LEAST stable:<br><span class='text-sm text-slate-600'>(i) 2-methylbut-2-ene &nbsp; (ii) trans-but-2-ene &nbsp; (iii) 2-methylprop-1-ene &nbsp; (iv) but-1-ene &nbsp; (v) 2,3-dimethylbut-2-ene</span>",
+        options: [
+          { key: "A", text: "v &gt; ii &gt; i &gt; iii &gt; iv" },
+          { key: "B", text: "v &gt; i &gt; iii &gt; ii &gt; iv" },
+          { key: "C", text: "v &gt; i &gt; ii &gt; iii &gt; iv" },
+          { key: "D", text: "i &gt; v &gt; ii &gt; iii &gt; iv" }
+        ],
+        correct: "C",
+        whyWrong: {
+          A: "خطأ؛ المركب (i) ثلاثي الاستبدال بينما (ii) ثنائي الاستبدال، لذا (i) أكثر استقراراً من (ii).",
+          B: "خطأ؛ في المتشكلات ثنائية الاستبدال، trans-but-2-ene (ii) أكثر استقراراً من 2-methylprop-1-ene التوأمي (iii).",
+          D: "خطأ؛ المركب (v) رباعي الاستبدال (Tetrasubstituted) فهو الأكثر استقراراً على الإطلاق."
+        },
+        explanation: "تزداد ثباتية الألكينات بزيادة عدد مجموعات الألكيل: <b>رباعي (v) &gt; ثلاثي (i) &gt; ثنائي trans (ii) &gt; ثنائي geminal (iii) &gt; أحادي (iv)</b>."
+      },
+      {
+        id: 18,
+        question: "Which statement about E1 and E2 is NOT correct?",
+        options: [
+          { key: "A", text: "E1 is favored by strong bases, and its rate increases as the base concentration increases" },
+          { key: "B", text: "The E2 rate depends on both the alkyl halide and the base" },
+          { key: "C", text: "E1 and E2 break the same bonds (C–X and C–H) and form the same C=C; they differ only in timing" },
+          { key: "D", text: "E1 proceeds through a carbocation intermediate" }
+        ],
+        correct: "A",
+        whyWrong: {
+          B: "هذه العبارة صحيحة (Rate = k[RX][Base])، والمطلوب اختيار العبارة الخاطئة (NOT correct).",
+          C: "هذه العبارة صحيحة علمياً، والمطلوب اختيار العبارة الخاطئة.",
+          D: "هذه العبارة صحيحة علمياً، والمطلوب اختيار العبارة الخاطئة."
+        },
+        explanation: "العبارة <b>A غير صحيحة (خاطئة)</b>؛ لأن تفاعل <b>E1</b> يفضل القواعد الضعيفة وسرعته لا تعتمد إطلاقاً على تركيز القاعدة (أما القواعد القوية فتؤدي إلى E2)."
+      },
+      {
+        id: 19,
+        question: "The concentrations of both the alkyl halide and the base are doubled. By what factor does the rate increase for an E1 reaction and for an E2 reaction, respectively?",
+        options: [
+          { key: "A", text: "2 and 2" },
+          { key: "B", text: "2 and 4" },
+          { key: "C", text: "4 and 4" },
+          { key: "D", text: "4 and 2" }
+        ],
+        correct: "B",
+        whyWrong: {
+          A: "خطأ؛ E2 يعتمد على تركيز المتفاعلين فيتضاعف 4 مرات.",
+          C: "خطأ؛ E1 يعتمد على [RX] فقط فيتضاعف مرتين فقط.",
+          D: "خطأ؛ الترتيب معكوس (المطلوب E1 أولاً ثم E2)."
+        },
+        explanation: "في <b>E1</b>: <span class='chem-text'>Rate = k[RX]</span> فتتضاعف السرعة <b>2</b> مرة. وفي <b>E2</b>: <span class='chem-text'>Rate = k[RX][Base]</span> فتتضاعف السرعة (2 × 2) = <b>4</b> مرات. إذن الإجابة <b>2 and 4</b>."
+      },
+      {
+        id: 20,
+        question: "Which reagent converts 1-bromobutane mainly into but-1-ene rather than into a substitution product?",
+        options: [
+          { key: "A", text: "NaOH in DMSO" },
+          { key: "B", text: "NaSH in DMF" },
+          { key: "C", text: "CH<sub>3</sub>OH (weak nucleophile)" },
+          { key: "D", text: "KOC(CH<sub>3</sub>)<sub>3</sub> (bulky strong base)" }
+        ],
+        correct: "D",
+        whyWrong: {
+          A: "خطأ؛ NaOH قاعدة صغيرة غير ضخمة، ومع الهاليد الأولي (1-bromobutane) تعطي استبدال S<sub>N</sub>2 بشكل رئيسي.",
+          B: "خطأ؛ NaSH نيوكليوفيل قوي وقاعدة ضعيفة جداً، يعطي S<sub>N</sub>2 بنسبة 100% تقريباً.",
+          C: "خطأ؛ الهاليد الأولي لا يتفاعل بـ S<sub>N</sub>1/E1 مع الميثانول الضعيف."
+        },
+        explanation: "لتحويل هاليد أولي (1°) إلى ألكين (حذف E2) وتجنب الاستبدال (S<sub>N</sub>2)، نستخدم <b>قاعدة قوية ضخمة (Bulky strong base)</b> مثل <b>KOC(CH<sub>3</sub>)<sub>3</sub> (potassium tert-butoxide)</b>."
+      },
+      {
+        id: 21,
+        question: "2-Chloro-2-methylpropane is treated with (1) H<sub>2</sub>O in ethanol, (2) NaOCH<sub>2</sub>CH<sub>3</sub> in ethanol, (3) KOC(CH<sub>3</sub>)<sub>3</sub> in tert-butanol. The expected mechanisms are:",
+        options: [
+          { key: "A", text: "(1) S<sub>N</sub>2, (2) E2, (3) E2" },
+          { key: "B", text: "(1) S<sub>N</sub>1/E1 mixture, (2) S<sub>N</sub>2, (3) E2" },
+          { key: "C", text: "(1) S<sub>N</sub>1/E1 mixture, (2) E2, (3) E2" },
+          { key: "D", text: "(1) E1 only, (2) S<sub>N</sub>2, (3) S<sub>N</sub>2" }
+        ],
+        correct: "C",
+        whyWrong: {
+          A: "خطأ؛ الهاليد الثالثي لا يتفاعل بـ S<sub>N</sub>2 أبداً.",
+          B: "خطأ؛ في الحالة (2) الهاليد ثالثي والقاعدة قوية، فلا يحدث S<sub>N</sub>2 بل يحدث E2 فقط.",
+          D: "خطأ؛ كل الافتراضات في (D) تناقض قواعد الهاليد الثالثي."
+        },
+        explanation: "المركب هاليد ثالثي (3°): (1) مع نيوكليوفيل ضعيف في مذيب بروتوني يعطي <b>S<sub>N</sub>1/E1</b>؛ (2) مع قاعدة قوية غير ضخمة يعطي <b>E2</b> فقط؛ (3) مع قاعدة قوية ضخمة يعطي <b>E2</b> فقط."
+      },
+      {
+        id: 22,
+        question: "A tertiary alkyl halide gives only an alkene when treated with OH<sup>−</sup>. The best explanation is:",
+        options: [
+          { key: "A", text: "Backside attack at the crowded 3° carbon is blocked, but the β-hydrogens on the outside of the molecule are accessible to the base" },
+          { key: "B", text: "Tertiary alkyl halides have no β-hydrogens" },
+          { key: "C", text: "OH<sup>−</sup> is too weak a base to react at carbon" },
+          { key: "D", text: "The reaction goes through a carbocation, which can only lose a proton" }
+        ],
+        correct: "A",
+        whyWrong: {
+          B: "خطأ؛ الهاليدات الثالثية تحتوي على العديد من ذرات β-hydrogens على مجموعات الألكيل المحيطة.",
+          C: "خطأ؛ OH<sup>−</sup> قاعدة قوية جداً.",
+          D: "خطأ؛ التفاعل مع قاعدة قوية مثل OH<sup>−</sup> يتم بخطوة واحدة (E2) دون تكوين كربوكاتيون."
+        },
+        explanation: "الهجوم الخلفي على الكربون الثالثي المزدحم محجوب تماماً (Steric hindrance)، لكن <b>ذرات هيدروجين بيتا (β-hydrogens) الخارجية مكشوفة وسهلة الوصول</b> لقاعدة OH<sup>−</sup> لانتزاعها وتكوين ألكين عبر <b>E2</b>."
+      },
+      {
+        id: 23,
+        question: "Which combination is expected to follow essentially ONE mechanism (no mixture)?",
+        options: [
+          { key: "A", text: "2-bromobutane + NaOH" },
+          { key: "B", text: "1-bromobutane + NaSH in DMF" },
+          { key: "C", text: "2-bromobutane + H<sub>2</sub>O" },
+          { key: "D", text: "2-bromo-2-methylbutane + H<sub>2</sub>O" }
+        ],
+        correct: "B",
+        whyWrong: {
+          A: "خطأ؛ 2° + قاعدة قوية يعطي خليطاً من S<sub>N</sub>2 و E2.",
+          C: "خطأ؛ 2° + نيوكليوفيل ضعيف يعطي خليطاً من S<sub>N</sub>1 و E1.",
+          D: "خطأ؛ 3° + نيوكليوفيل ضعيف يعطي خليطاً من S<sub>N</sub>1 و E1."
+        },
+        explanation: "<b>1-bromobutane</b> (هاليد أولي غير مزدحم) + <b>NaSH</b> (نيوكليوفيل قوي جداً وقاعدة ضعيفة جداً) في مذيب لابروتوني (<b>DMF</b>) يعطي مساراً واحداً نقياً وهو <b>S<sub>N</sub>2 فقط</b> دون أي منافسة."
+      },
+      {
+        id: 24,
+        question: "(R)-2-Bromobutane is dissolved in water. Which statement about the products is correct?",
+        options: [
+          { key: "A", text: "Only (S)-butan-2-ol forms, by inversion" },
+          { key: "B", text: "Only (R)-butan-2-ol forms, by retention" },
+          { key: "C", text: "Both (R)- and (S)-butan-2-ol form, together with some alkene" },
+          { key: "D", text: "No substitution occurs; only E2 is possible" }
+        ],
+        correct: "C",
+        whyWrong: {
+          A: "خطأ؛ الانعكاس الكامل يحدث مع نيوكليوفيل قوي (S<sub>N</sub>2)، أما الماء فنيوكليوفيل ضعيف.",
+          B: "خطأ؛ الكربوكاتيون المستوي يسمح بالهجوم من الجهتين وليس الاحتفاظ فقط.",
+          D: "خطأ؛ الماء قاعدة ضعيفة فلا يحدث E2، بل يحدث S<sub>N</sub>1 + E1."
+        },
+        explanation: "هاليد ثانوي (2°) مع نيوكليوفيل ضعيف في مذيب بروتوني (<b>H<sub>2</sub>O</b>) يسلك مسار <b>S<sub>N</sub>1 + E1</b>. الكربوكاتيون المستوي يعطي <b>كلا المتشكلين (R)- و (S)-butan-2-ol</b> بالإضافة إلى نسبة من <b>الألكين (E1)</b>."
+      }
+    ];
+
+    // =========================================================================
+    // DATA: SECTION 2 - ADVANCED EXAM PART B (Q25 - Q30)
+    // =========================================================================
+    const advancedWrittenQuestions = [
+      {
+        id: 25,
+        title: "Consider the compound CH<sub>3</sub>CH<sub>2</sub>C(CH<sub>3</sub>)(Br)CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub>",
+        subQuestions: [
+          "(a) Give its IUPAC name.",
+          "(b) Classify it as 1°, 2° or 3°.",
+          "(c) Predict the mechanism(s) when it reacts with (i) H<sub>2</sub>O in ethanol and (ii) NaOCH<sub>3</sub>.",
+          "(d) How many different β-carbons does it have, and how many alkenes can form (ignoring E/Z isomers)?"
+        ],
+        quickCheckPrompt: "اختر الإجابة الصحيحة للاسم والتصنيف وعدد الألكينات لهذا المركب:",
+        options: [
+          { key: "A", text: "3-bromo-3,5-dimethylhexane | 2° | 2 alkenes" },
+          { key: "B", text: "4-bromo-2,4-dimethylhexane | 3° | 3 alkenes" },
+          { key: "C", text: "4-bromo-2,4-dimethylhexane | 3° | 2 alkenes" },
+          { key: "D", text: "2-bromo-2,4-dimethylhexane | 3° | 4 alkenes" }
+        ],
+        correct: "B",
+        modelAnswerHTML: `
+          <ul class="space-y-2 text-sm leading-relaxed">
+            <li><strong class="text-indigo-700">(a) IUPAC Name:</strong> <span class="chem-text font-bold">4-Bromo-2,4-dimethylhexane</span> (أطول سلسلة 6 كربونات، والترقيم 2,4,4 أقل من 3,3,5).</li>
+            <li><strong class="text-indigo-700">(b) Classification:</strong> <b>Tertiary (3°)</b>؛ لأن ذرة الكربون الحاملة للبروم مرتبطة بـ 3 ذرات كربون أخرى.</li>
+            <li><strong class="text-indigo-700">(c) Mechanisms:</strong>
+              <br>• <b>(i) H<sub>2</sub>O in ethanol:</b> نيوكليوفيل ضعيف في مذيب بروتوني ← خليط <b>S<sub>N</sub>1 + E1</b>.
+              <br>• <b>(ii) NaOCH<sub>3</sub>:</b> قاعدة قوية مع هاليد ثالثي ← <b>E2 only</b> (تفاعل S<sub>N</sub>2 محجوب فراغياً).
+            </li>
+            <li><strong class="text-indigo-700">(d) β-Carbons & Alkenes:</strong> توجد <b>3 ذرات كربون بيتا مختلفة</b> (مجموعة CH<sub>3</sub>، مجموعة CH<sub>2</sub> للإيثيل، ومجموعة CH<sub>2</sub> للأيزوبيوتيل)، وبالتالي يتكون <b>3 ألكينات دستورية مختلفة</b>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 26,
+        title: "(S)-2-Bromohexane reacts under two different conditions: (1) NaSH in DMF, and (2) H<sub>2</sub>O.",
+        subQuestions: [
+          "For each condition, state the mechanism, the rate law, and the stereochemistry of the substitution product(s), naming them with R/S."
+        ],
+        quickCheckPrompt: "ما هو ناتج الاستبدال الفراغي في الحالة (1) والحالة (2) على الترتيب؟",
+        options: [
+          { key: "A", text: "(1) (R)-hexane-2-thiol only (S<sub>N</sub>2) &nbsp;|&nbsp; (2) (R)- and (S)-hexan-2-ol (S<sub>N</sub>1)" },
+          { key: "B", text: "(1) (S)-hexane-2-thiol only (S<sub>N</sub>2) &nbsp;|&nbsp; (2) (R)-hexan-2-ol only (S<sub>N</sub>1)" },
+          { key: "C", text: "(1) Racemic mixture (S<sub>N</sub>1) &nbsp;|&nbsp; (2) (R)-hexan-2-ol only (S<sub>N</sub>2)" },
+          { key: "D", text: "(1) (R)-hexane-2-thiol only (E2) &nbsp;|&nbsp; (2) (S)-hexan-2-ol only (E1)" }
+        ],
+        correct: "A",
+        modelAnswerHTML: `
+          <ul class="space-y-2 text-sm leading-relaxed">
+            <li><strong class="text-indigo-700">(1) NaSH in DMF:</strong>
+              <br>• <b>Mechanism:</b> <b>S<sub>N</sub>2</b> (نيوكليوفيل قوي في مذيب قطبي لابروتوني، مع منافسة طفيفة لـ E2).
+              <br>• <b>Rate Law:</b> <span class="chem-text font-semibold">Rate = k[RX][SH<sup>−</sup>]</span>.
+              <br>• <b>Stereochemistry & Product:</b> انعكاس كامل (Inversion) ليعطي ناتج استبدال واحد فقط: <b>(R)-hexane-2-thiol</b>.
+            </li>
+            <li><strong class="text-indigo-700">(2) H<sub>2</sub>O:</strong>
+              <br>• <b>Mechanism:</b> <b>S<sub>N</sub>1</b> (مع نسبة من E1) لوجود نيوكليوفيل ضعيف ومذيب بروتوني.
+              <br>• <b>Rate Law:</b> <span class="chem-text font-semibold">Rate = k[RX]</span>.
+              <br>• <b>Stereochemistry & Products:</b> الكربوكاتيون المستوي يُهاجَم من الجهتين ليعطي ناتجين (Retention + Inversion): خليط من <b>(R)- و (S)-hexan-2-ol</b>.
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 27,
+        title: "Explain, in terms of mechanism, intermediates and steric effects:",
+        subQuestions: [
+          "(a) Why (CH<sub>3</sub>)<sub>3</sub>CBr reacts much faster than CH<sub>3</sub>CH<sub>2</sub>Br with H<sub>2</sub>O in ethanol.",
+          "(b) Why CH<sub>3</sub>CH<sub>2</sub>Br reacts faster than (CH<sub>3</sub>)<sub>3</sub>CBr with NaCN in DMSO.",
+          "(c) Why the S<sub>N</sub>2 rate of CH<sub>3</sub>CH<sub>2</sub>Br with NaCN drops when DMSO is replaced by methanol."
+        ],
+        quickCheckPrompt: "أي سبب يفسر انخفاض سرعة التفاعل في الفقرة (c) عند استبدال DMSO بالميثانول؟",
+        options: [
+          { key: "A", text: "Methanol destroys the carbocation intermediate" },
+          { key: "B", text: "Methanol is protic and hydrogen-bonds to CN<sup>−</sup>, lowering its nucleophilicity" },
+          { key: "C", text: "Methanol converts CH<sub>3</sub>CH<sub>2</sub>Br into a tertiary halide" },
+          { key: "D", text: "DMSO is a stronger base than CN<sup>−</sup>" }
+        ],
+        correct: "B",
+        modelAnswerHTML: `
+          <ul class="space-y-2 text-sm leading-relaxed">
+            <li><strong class="text-indigo-700">(a)</strong> يتأين <span class="chem-text">(CH<sub>3</sub>)<sub>3</sub>CBr</span> بسهولة عبر <b>S<sub>N</sub>1</b> مكوناً كربوكاتيون ثالثي (3°) مستقر بثلاث مجموعات ألكيل، ولا تعتمد السرعة على ضعف الماء. أما <span class="chem-text">CH<sub>3</sub>CH<sub>2</sub>Br</span> فيحتاج إلى كربوكاتيون أولي (1°) غير مستقر جداً أو نيوكليوفيل قوي لـ S<sub>N</sub>2 والماء ضعيف.</li>
+            <li><strong class="text-indigo-700">(b)</strong> أيون <span class="chem-text">CN<sup>−</sup></span> نيوكليوفيل قوي يفضل <b>S<sub>N</sub>2</b> بالهجوم الخلفي. <span class="chem-text">CH<sub>3</sub>CH<sub>2</sub>Br</span> غير مزدحم فيتفاعل بسرعة، بينما في <span class="chem-text">(CH<sub>3</sub>)<sub>3</sub>CBr</span> تحجب مجموعات الميثيل الثلاث الهجوم الخلفي تماماً (Steric hindrance).</li>
+            <li><strong class="text-indigo-700">(c)</strong> <b>الميثانول مذيب بروتوني (Protic)</b> يكوّن روابط هيدروجينية قوية مع <span class="chem-text">CN<sup>−</sup></span> فيقيده ويقلل نشاطه النيوكليوفيلي، بينما <b>DMSO لابروتوني (Aprotic)</b> يترك <span class="chem-text">CN<sup>−</sup></span> حراً ونشطاً.</li>
+          </ul>
+        `
+      },
+      {
+        id: 28,
+        title: "2-Bromo-2,3-dimethylbutane, (CH<sub>3</sub>)<sub>2</sub>C(Br)CH(CH<sub>3</sub>)<sub>2</sub>, is treated with sodium ethoxide.",
+        subQuestions: [
+          "(a) How many different β-carbons does it have?",
+          "(b) Write the structures and names of the alkene products.",
+          "(c) Classify each alkene by its degree of substitution, and state which is major and which rule decides it.",
+          "(d) Give the mechanism and the rate law."
+        ],
+        quickCheckPrompt: "ما هو الناتج الرئيسي (Major product) ودرجة استبداله في هذا التفاعل؟",
+        options: [
+          { key: "A", text: "2,3-dimethylbut-1-ene (disubstituted)" },
+          { key: "B", text: "2,3-dimethylbut-2-ene (tetrasubstituted)" },
+          { key: "C", text: "2-methylpent-2-ene (trisubstituted)" },
+          { key: "D", text: "3,3-dimethylbut-1-ene (monosubstituted)" }
+        ],
+        correct: "B",
+        modelAnswerHTML: `
+          <ul class="space-y-2 text-sm leading-relaxed">
+            <li><strong class="text-indigo-700">(a) β-Carbons:</strong> توجد <b>ذرتا كربون بيتا مختلفتان</b>: مجموعتا CH<sub>3</sub> المتماثلتان، ومجموعة CH الخاصة بالأيزوبروبيل.</li>
+            <li><strong class="text-indigo-700">(b) Alkene Products:</strong>
+              <br>1. <b>2,3-Dimethylbut-1-ene:</b> <span class="chem-text">CH<sub>2</sub>=C(CH<sub>3</sub>)CH(CH<sub>3</sub>)<sub>2</sub></span>
+              <br>2. <b>2,3-Dimethylbut-2-ene:</b> <span class="chem-text">(CH<sub>3</sub>)<sub>2</sub>C=C(CH<sub>3</sub>)<sub>2</sub></span>
+            </li>
+            <li><strong class="text-indigo-700">(c) Major Product & Rule:</strong> <b>2,3-dimethylbut-2-ene</b> هو ألكين <b>رباعي الاستبدال (Tetrasubstituted)</b> وهو الناتج الرئيسي (<b>Major</b>) طبقاً لـ <b>قاعدة زايتسيف (Zaitsev's rule)</b>، بينما but-1-ene ثنائي الاستبدال (Minor).</li>
+            <li><strong class="text-indigo-700">(d) Mechanism & Rate Law:</strong> <b>E2</b> (هاليد 3° + قاعدة قوية)، في خطوة واحدة، وقانون السرعة: <span class="chem-text font-semibold">Rate = k[RX][Base]</span>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 29,
+        title: "2-Bromo-2-methylbutane is heated in ethanol and gives an alkene by the E1 mechanism.",
+        subQuestions: [
+          "(a) Write the steps with structures. Identify the rate-determining step and the intermediate.",
+          "(b) State the hybridization of the carbon that carries Br in the reactant, in the intermediate, and of the alkene carbons in the product.",
+          "(c) Write the rate law.",
+          "(d) Name the major alkene and explain why it is major."
+        ],
+        quickCheckPrompt: "ما هو تهجين ذرة الكربون الحاملة للبروم في: (1) المتفاعل، (2) الكربوكاتيون الوسيط، (3) الألكين الناتج؟",
+        options: [
+          { key: "A", text: "sp<sup>3</sup> → sp<sup>2</sup> → sp<sup>2</sup>" },
+          { key: "B", text: "sp<sup>3</sup> → sp<sup>3</sup> → sp<sup>2</sup>" },
+          { key: "C", text: "sp<sup>2</sup> → sp<sup>2</sup> → sp<sup>3</sup>" },
+          { key: "D", text: "sp<sup>3</sup> → sp → sp<sup>2</sup>" }
+        ],
+        correct: "A",
+        modelAnswerHTML: `
+          <ul class="space-y-2 text-sm leading-relaxed">
+            <li><strong class="text-indigo-700">(a) Steps & RDS:</strong>
+              <br>• <b>Step 1 (Slow, RDS):</b> <span class="chem-text">(CH<sub>3</sub>)<sub>2</sub>C(Br)CH<sub>2</sub>CH<sub>3</sub> → (CH<sub>3</sub>)<sub>2</sub>C<sup>+</sup>CH<sub>2</sub>CH<sub>3</sub> + Br<sup>−</sup></span> (الوسيط هو الكربوكاتيون الثالثي 3°).
+              <br>• <b>Step 2 (Fast):</b> الإيثانول (قاعدة ضعيفة) ينتزع بروتون بيتا لتكوين الرابطة الثنائية.
+            </li>
+            <li><strong class="text-indigo-700">(b) Hybridization:</strong> في المتفاعل <b>sp<sup>3</sup></b>، في الكربوكاتيون الوسيط المستوي <b>sp<sup>2</sup></b>، وفي الألكين الناتج <b>sp<sup>2</sup></b>.</li>
+            <li><strong class="text-indigo-700">(c) Rate Law:</strong> <span class="chem-text font-semibold">Rate = k[RX]</span>.</li>
+            <li><strong class="text-indigo-700">(d) Major Alkene:</strong> <b>2-Methylbut-2-ene</b> (ثلاثي الاستبدال) هو الناتج الرئيسي لأن الألكين الأكثر استبدالاً أكثر استقراراً (Zaitsev's rule).</li>
+          </ul>
+        `
+      },
+      {
+        id: 30,
+        title: "Deduce the structures of Compounds A and B:",
+        subQuestions: [
+          "(a) Compound A (C<sub>4</sub>H<sub>9</sub>Br) is optically active. It reacts with NaSH in DMF to give a product with inverted configuration. Identify A, classify it, and explain why no other C<sub>4</sub>H<sub>9</sub>Br isomer can be A.",
+          "(b) Compound B (C<sub>5</sub>H<sub>11</sub>Br) is a tertiary halide. With NaOCH<sub>3</sub> it gives two alkenes. Identify B, name both alkenes, and state which is major."
+        ],
+        quickCheckPrompt: "ما هما المركبان A و B على الترتيب؟",
+        options: [
+          { key: "A", text: "A = 1-bromobutane &nbsp;|&nbsp; B = 2-bromo-3-methylbutane" },
+          { key: "B", text: "A = 2-bromobutane &nbsp;|&nbsp; B = 2-bromo-2-methylbutane" },
+          { key: "C", text: "A = 2-bromo-2-methylpropane &nbsp;|&nbsp; B = 1-bromopentane" },
+          { key: "D", text: "A = 2-bromobutane &nbsp;|&nbsp; B = 3-bromopentane" }
+        ],
+        correct: "B",
+        modelAnswerHTML: `
+          <ul class="space-y-2 text-sm leading-relaxed">
+            <li><strong class="text-indigo-700">(a) Compound A:</strong> هو <b>2-bromobutane</b> (<span class="chem-text">CH<sub>3</sub>CH(Br)CH<sub>2</sub>CH<sub>3</sub></span>)، وهو هاليد <b>ثانوي (2°)</b>. هو المتشكل الوحيد لصيغة <span class="chem-text">C<sub>4</sub>H<sub>9</sub>Br</span> الذي يمتلك مركزاً كيرالياً (Stereogenic center) فيكون نشطاً ضوئياً (باقي المتشكلات: 1-bromobutane و 1-bromo-2-methylpropane و 2-bromo-2-methylpropane غير كيرالية).</li>
+            <li><strong class="text-indigo-700">(b) Compound B:</strong> هو <b>2-bromo-2-methylbutane</b> (المتشكل الثالثي الوحيد لصيغة <span class="chem-text">C<sub>5</sub>H<sub>11</sub>Br</span>). مع <span class="chem-text">NaOCH<sub>3</sub></span> يعطي عبر E2: <b>2-methylbut-2-ene</b> (ثلاثي الاستبدال، <b>Major</b>) و <b>2-methylbut-1-ene</b> (ثنائي الاستبدال، <b>Minor</b>).</li>
+          </ul>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      basicAnswered: {},      // { qId: { selected, isCorrect } }
+      advMcqAnswered: {},     // { qId: { selected, isCorrect } }
+      advWrittenAnswered: {}  // { qId: { selected, isCorrect } }
+    };
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderBasicQuestions() {
+      const container = document.getElementById('basic-questions-container');
+      container.innerHTML = basicQuestions.map(q => `
+        <article id="basic-card-${q.id}" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs transition-all hover:shadow-md">
+          <div class="flex items-start gap-3 mb-4">
+            <span class="shrink-0 w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center chem-text">
+              Q${q.id}
+            </span>
+            <h3 class="chem-text text-base sm:text-lg font-semibold text-slate-900 leading-relaxed pt-0.5">
+              ${q.question}
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5" id="basic-options-${q.id}">
+            ${q.options.map(opt => `
+              <button
+                type="button"
+                onclick="handleBasicSelect(${q.id}, '${opt.key}')"
+                id="basic-opt-${q.id}-${opt.key}"
+                class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-indigo-50/60 hover:border-indigo-300 transition flex items-center gap-3 cursor-pointer group"
+              >
+                <span class="chem-text w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-indigo-400">
+                  ${opt.key.toUpperCase()}
+                </span>
+                <span class="chem-text text-sm sm:text-base text-slate-800 font-medium">
+                  ${opt.text}
+                </span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="basic-feedback-${q.id}" class="hidden mt-4"></div>
+        </article>
+      `).join('');
+    }
+
+    function renderAdvancedMCQs() {
+      const container = document.getElementById('advanced-mcq-container');
+      container.innerHTML = advancedMCQs.map(q => `
+        <article id="advmcq-card-${q.id}" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs transition-all hover:shadow-md">
+          <div class="flex items-start gap-3 mb-4">
+            <span class="shrink-0 px-2.5 h-8 rounded-lg bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-xs sm:text-sm flex items-center justify-center chem-text">
+              Q${q.id}
+            </span>
+            <div class="chem-text text-base sm:text-lg font-semibold text-slate-900 leading-relaxed pt-0.5">
+              ${q.question}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5" id="advmcq-options-${q.id}">
+            ${q.options.map(opt => `
+              <button
+                type="button"
+                onclick="handleAdvMcqSelect(${q.id}, '${opt.key}')"
+                id="advmcq-opt-${q.id}-${opt.key}"
+                class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-amber-50/60 hover:border-amber-300 transition flex items-center gap-3 cursor-pointer group"
+              >
+                <span class="chem-text w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-amber-400">
+                  ${opt.key}
+                </span>
+                <span class="chem-text text-sm sm:text-base text-slate-800 font-medium">
+                  ${opt.text}
+                </span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="advmcq-feedback-${q.id}" class="hidden mt-4"></div>
+        </article>
+      `).join('');
+    }
+
+    function renderAdvancedWritten() {
+      const container = document.getElementById('advanced-written-container');
+      container.innerHTML = advancedWrittenQuestions.map(q => `
+        <article id="advw-card-${q.id}" class="bg-white rounded-2xl border border-purple-200/80 p-5 sm:p-6 shadow-xs">
+          <div class="flex items-start gap-3 mb-3">
+            <span class="shrink-0 px-2.5 h-8 rounded-lg bg-purple-100 text-purple-800 border border-purple-200 font-extrabold text-xs sm:text-sm flex items-center justify-center chem-text">
+              Q${q.id}
+            </span>
+            <div class="w-full">
+              <h4 class="chem-text text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                ${q.title}
+              </h4>
+              <ul class="chem-text mt-2 space-y-1 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                ${q.subQuestions.map(sq => `<li>• ${sq}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Quick Interactive Check -->
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <p class="text-xs sm:text-sm font-bold text-purple-900 mb-2.5">
+              🎯 اختبار سريع: ${q.quickCheckPrompt}
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              ${q.options.map(opt => `
+                <button
+                  type="button"
+                  onclick="handleAdvWrittenSelect(${q.id}, '${opt.key}')"
+                  id="advw-opt-${q.id}-${opt.key}"
+                  class="w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-purple-50 hover:border-purple-300 transition flex items-center gap-3 cursor-pointer"
+                >
+                  <span class="chem-text w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
+                    ${opt.key}
+                  </span>
+                  <span class="chem-text text-sm text-slate-800 font-medium">
+                    ${opt.text}
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Direct Toggle Button for Model Answer -->
+          <div class="mt-3 flex justify-end">
+            <button
+              type="button"
+              onclick="toggleWrittenSolution(${q.id})"
+              id="advw-toggle-${q.id}"
+              class="text-xs font-bold text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg border border-purple-200 transition cursor-pointer"
+            >
+              عرض الحل النموذجي الكامل لجميع الأجزاء ▾
+            </button>
+          </div>
+
+          <!-- Feedback & Model Solution Box -->
+          <div id="advw-feedback-${q.id}" class="hidden mt-4"></div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS (INSTANT FEEDBACK)
+    // =========================================================================
+    function handleBasicSelect(qId, selectedKey) {
+      const q = basicQuestions.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = selectedKey === q.correct;
+      state.basicAnswered[qId] = { selected: selectedKey, isCorrect };
+
+      // Style buttons
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`basic-opt-${qId}-${opt.key}`);
+        btn.className = "w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 cursor-pointer ";
+        const badge = btn.querySelector('span:first-child');
+
+        if (opt.key === q.correct) {
+          btn.className += "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else if (opt.key === selectedKey && !isCorrect) {
+          btn.className += "bg-rose-50 border-rose-500 ring-2 ring-rose-500/20";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else {
+          btn.className += "bg-slate-50/40 border-slate-200 opacity-65";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0";
+        }
+      });
+
+      // Render immediate explanation
+      const feedbackEl = document.getElementById(`basic-feedback-${qId}`);
+      feedbackEl.classList.remove('hidden');
+      feedbackEl.innerHTML = buildFeedbackHTML(isCorrect, selectedKey.toUpperCase(), q.correct.toUpperCase(), q.whyWrong[selectedKey], q.explanation);
+
+      updateScores();
+    }
+
+    function handleAdvMcqSelect(qId, selectedKey) {
+      const q = advancedMCQs.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = selectedKey === q.correct;
+      state.advMcqAnswered[qId] = { selected: selectedKey, isCorrect };
+
+      // Style buttons
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`advmcq-opt-${qId}-${opt.key}`);
+        btn.className = "w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 cursor-pointer ";
+        const badge = btn.querySelector('span:first-child');
+
+        if (opt.key === q.correct) {
+          btn.className += "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else if (opt.key === selectedKey && !isCorrect) {
+          btn.className += "bg-rose-50 border-rose-500 ring-2 ring-rose-500/20";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else {
+          btn.className += "bg-slate-50/40 border-slate-200 opacity-65";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0";
+        }
+      });
+
+      // Render immediate explanation
+      const feedbackEl = document.getElementById(`advmcq-feedback-${qId}`);
+      feedbackEl.classList.remove('hidden');
+      feedbackEl.innerHTML = buildFeedbackHTML(isCorrect, selectedKey, q.correct, q.whyWrong[selectedKey], q.explanation);
+
+      updateScores();
+    }
+
+    function handleAdvWrittenSelect(qId, selectedKey) {
+      const q = advancedWrittenQuestions.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = selectedKey === q.correct;
+      state.advWrittenAnswered[qId] = { selected: selectedKey, isCorrect };
+
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`advw-opt-${qId}-${opt.key}`);
+        btn.className = "w-full text-left p-3 rounded-xl border transition flex items-center gap-3 cursor-pointer ";
+        const badge = btn.querySelector('span:first-child');
+
+        if (opt.key === q.correct) {
+          btn.className += "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else if (opt.key === selectedKey && !isCorrect) {
+          btn.className += "bg-rose-50 border-rose-500 ring-2 ring-rose-500/20";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else {
+          btn.className += "bg-slate-50/40 border-slate-200 opacity-65";
+          badge.className = "chem-text w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0";
+        }
+      });
+
+      const feedbackEl = document.getElementById(`advw-feedback-${qId}`);
+      feedbackEl.classList.remove('hidden');
+      feedbackEl.innerHTML = `
+        <div class="animate-feedback rounded-xl p-4 border ${isCorrect ? 'bg-emerald-50/80 border-emerald-300' : 'bg-rose-50/80 border-rose-300'}">
+          <div class="flex items-center gap-2 font-extrabold text-sm mb-2 ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            <span>${isCorrect ? '✅ إجابة صحيحة ممتازة!' : `❌ إجابة غير صحيحة — الاختيار الصحيح هو (${q.correct})`}</span>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80 mt-2">
+            <div class="text-xs font-extrabold text-purple-800 mb-2">📝 الإجابة النموذجية الكاملة لجميع الأجزاء (Part B):</div>
+            ${q.modelAnswerHTML}
+          </div>
+        </div>
+      `;
+
+      updateScores();
+    }
+
+    function toggleWrittenSolution(qId) {
+      const q = advancedWrittenQuestions.find(item => item.id === qId);
+      const feedbackEl = document.getElementById(`advw-feedback-${qId}`);
+      if (!q || !feedbackEl) return;
+
+      if (!feedbackEl.classList.contains('hidden') && !state.advWrittenAnswered[qId]) {
+        feedbackEl.classList.add('hidden');
+        return;
+      }
+
+      feedbackEl.classList.remove('hidden');
+      if (!state.advWrittenAnswered[qId]) {
+        feedbackEl.innerHTML = `
+          <div class="animate-feedback rounded-xl p-4 bg-purple-50/70 border border-purple-200">
+            <div class="text-xs font-extrabold text-purple-900 mb-2">📝 الإجابة النموذجية الكاملة لجميع الأجزاء:</div>
+            <div class="bg-white rounded-xl p-3.5 border border-purple-100">
+              ${q.modelAnswerHTML}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // HELPER: BUILD FEEDBACK BOX HTML
+    // =========================================================================
+    function buildFeedbackHTML(isCorrect, selectedLabel, correctLabel, wrongReason, generalExplanation) {
+      if (isCorrect) {
+        return `
+          <div class="animate-feedback rounded-xl p-4 bg-emerald-50/90 border border-emerald-300 text-slate-800">
+            <div class="flex items-center gap-2 text-emerald-800 font-extrabold text-sm sm:text-base mb-1.5">
+              <span>✅ إجابة صحيحة! أحسنت (${correctLabel})</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+              <strong class="text-emerald-900">لماذا هي الإجابة الصحيحة؟</strong> ${generalExplanation}
+            </p>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="animate-feedback rounded-xl p-4 bg-rose-50/90 border border-rose-300 text-slate-800 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-rose-800 font-extrabold text-sm sm:text-base">
+                ❌ اختيارك (${selectedLabel}) غير صحيح
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-bold text-xs">
+                الإجابة الصحيحة: ${correctLabel}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-rose-950 bg-white/75 p-2.5 rounded-lg border border-rose-200/70">
+              <strong>لماذا اختيارك غلط؟</strong> ${wrongReason}
+            </p>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-800 bg-emerald-50/80 p-2.5 rounded-lg border border-emerald-200">
+              <strong class="text-emerald-900">تفسير الإجابة الصحيحة (${correctLabel}):</strong> ${generalExplanation}
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // SCOREBOARD & RESET
+    // =========================================================================
+    function updateScores() {
+      const sec1Correct = Object.values(state.basicAnswered).filter(x => x.isCorrect).length;
+      const sec2McqCorrect = Object.values(state.advMcqAnswered).filter(x => x.isCorrect).length;
+      const sec2WrittenCorrect = Object.values(state.advWrittenAnswered).filter(x => x.isCorrect).length;
+
+      const totalAnswered =
+        Object.keys(state.basicAnswered).length +
+        Object.keys(state.advMcqAnswered).length +
+        Object.keys(state.advWrittenAnswered).length;
+
+      document.getElementById('score-sec1').textContent = `${sec1Correct} / 20`;
+      document.getElementById('score-sec2').textContent = `${sec2McqCorrect + sec2WrittenCorrect} / 30`;
+      document.getElementById('total-answered').textContent = totalAnswered;
+    }
+
+    function resetAll() {
+      state.basicAnswered = {};
+      state.advMcqAnswered = {};
+      state.advWrittenAnswered = {};
+
+      renderBasicQuestions();
+      renderAdvancedMCQs();
+      renderAdvancedWritten();
+      updateScores();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const toast = document.getElementById('toast-msg');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBasicQuestions();
+      renderAdvancedMCQs();
+      renderAdvancedWritten();
+      updateScores();
+    });
+  </script>
+</body>
+</html>
